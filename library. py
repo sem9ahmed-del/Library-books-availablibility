@@ -1,0 +1,172 @@
+
+books = [
+    {"title": "Python Basics", "author": "John", "category": "Programming", "total": 5, "available": 5, "borrowed": 0},
+    {"title": "Atomic Habits", "author": "James", "category": "Self-help", "total": 3, "available": 3, "borrowed": 0},
+    {"title": "The Alchemist", "author": "Paulo", "category": "Fiction", "total": 4, "available": 4, "borrowed": 0},
+    {"title": "Clean Code", "author": "Robert", "category": "Programming", "total": 2, "available": 2, "borrowed": 0},
+    {"title": "Rich Dad Poor Dad", "author": "Robert", "category": "Finance", "total": 3, "available": 3, "borrowed": 0}
+]
+
+
+def add_book():
+    title = input("Book title: ")
+    author = input("Author: ")
+    category = input("Category: ")
+    copies = int(input("Number of copies: "))
+
+    if copies > 0:
+        books.append({
+            "title": title,
+            "author": author,
+            "category": category,
+            "total": copies,
+            "available": copies,
+            "borrowed": 0
+        })
+        print("Book added successfully!")
+    else:
+        print("Enter a valid number of copies.")
+
+
+def display_books():
+    if len(books) == 0:
+        print("No books registered.")
+        return
+
+    for book in books:
+        print("\nTitle:", book["title"])
+        print("Author:", book["author"])
+        print("Category:", book["category"])
+        print("Total copies:", book["total"])
+        print("Available copies:", book["available"])
+
+
+def search_book():
+    keyword = input("Enter title, author or category: ").lower()
+    found = False
+
+    for book in books:
+        if (keyword in book["title"].lower()
+            or keyword in book["author"].lower()
+            or keyword in book["category"].lower()):
+
+            print(book["title"], "-", book["author"])
+            print("Available:", book["available"])
+            found = True
+
+    if not found:
+        print("Book not found.")
+
+
+def borrow_book():
+    title = input("Enter book title: ").lower()
+
+    for book in books:
+        if book["title"].lower() == title:
+            if book["available"] > 0:
+                book["available"] -= 1
+                book["borrowed"] += 1
+                print("Book borrowed successfully!")
+            else:
+                print("Sorry, this book is out of stock.")
+            return
+
+    print("Book not found.")
+
+
+def return_book():
+    title = input("Enter book title: ").lower()
+
+    for book in books:
+        if book["title"].lower() == title:
+            if book["borrowed"] > 0:
+                book["available"] += 1
+                book["borrowed"] -= 1
+                print("Book returned successfully!")
+            else:
+                print("No borrowed copy to return.")
+            return
+
+    print("Book not found.")
+
+
+def check_availability():
+    title = input("Enter book title: ").lower()
+
+    for book in books:
+        if book["title"].lower() == title:
+            if book["available"] == 0:
+                print("Out of stock.")
+            elif book["available"] < book["total"]:
+                print("Partially available.")
+            else:
+                print("Fully available.")
+            return
+
+    print("Book not found.")
+
+
+def library_summary():
+    total_titles = len(books)
+    total_copies = 0
+    available_copies = 0
+
+    for book in books:
+        total_copies += book["total"]
+        available_copies += book["available"]
+
+    print("\n--- LIBRARY SUMMARY ---")
+    print("Registered titles:", total_titles)
+    print("Total copies:", total_copies)
+    print("Available copies:", available_copies)
+    print("Borrowed copies:", total_copies - available_copies)
+
+
+def most_borrowed():
+    if len(books) == 0:
+        print("No books available.")
+        return
+
+    ranking = sorted(books, key=lambda book: book["borrowed"], reverse=True)
+
+    print("\n--- MOST BORROWED BOOKS ---")
+
+    for book in ranking:
+        print(book["title"], "-", book["borrowed"], "borrowed")
+
+
+while True:
+    print("\n===== SCHOOL LIBRARY SYSTEM =====")
+    print("1. Register a book")
+    print("2. Display all books")
+    print("3. Search for a book")
+    print("4. Borrow a book")
+    print("5. Return a book")
+    print("6. Check availability")
+    print("7. Library summary")
+    print("8. Most borrowed books")
+    print("9. Exit")
+
+    choice = input("\nChoose an option: ")
+
+    if choice == "1":
+        add_book()
+    elif choice == "2":
+        display_books()
+    elif choice == "3":
+        search_book()
+    elif choice == "4":
+        borrow_book()
+    elif choice == "5":
+        return_book()
+    elif choice == "6":
+        check_availability()
+    elif choice == "7":
+        library_summary()
+    elif choice == "8":
+        most_borrowed()
+    elif choice == "9":
+        print("Thank you for using the Library System!")
+        break
+    else:
+        print("Invalid choice. Please try again.")
